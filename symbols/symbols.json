@@ -1,0 +1,54 @@
+[
+  {
+    "vuln": "CVE-2021-44228",
+    "name": "Log4Shell",
+    "groupId": "org.apache.logging.log4j",
+    "artifactId": "log4j-core",
+    "classes": ["org/apache/logging/log4j/core/lookup/JndiLookup"],
+    "note": "Exploitable only through JNDI lookups; removing JndiLookup.class was the official mitigation."
+  },
+  {
+    "vuln": "CVE-2021-45046",
+    "name": "Log4Shell follow-up",
+    "groupId": "org.apache.logging.log4j",
+    "artifactId": "log4j-core",
+    "classes": ["org/apache/logging/log4j/core/lookup/JndiLookup"],
+    "note": "Same mitigation as CVE-2021-44228."
+  },
+  {
+    "vuln": "CVE-2022-42889",
+    "name": "Text4Shell",
+    "groupId": "org.apache.commons",
+    "artifactId": "commons-text",
+    "classes": [
+      "org/apache/commons/text/lookup/ScriptStringLookup",
+      "org/apache/commons/text/lookup/DnsStringLookup",
+      "org/apache/commons/text/lookup/UrlStringLookup"
+    ],
+    "note": "Dangerous interpolators are script, dns and url."
+  },
+  {
+    "vuln": "CVE-2022-1471",
+    "name": "SnakeYAML unsafe constructor",
+    "groupId": "org.yaml",
+    "artifactId": "snakeyaml",
+    "classes": ["org/yaml/snakeyaml/constructor/Constructor"],
+    "note": "Safe if only SafeConstructor is used; Constructor is a subclass, so loading it means the unsafe path exists."
+  },
+  {
+    "vuln": "CVE-2015-7501",
+    "name": "Commons Collections deserialization",
+    "groupId": "commons-collections",
+    "artifactId": "commons-collections",
+    "classes": ["org/apache/commons/collections/functors/InvokerTransformer"],
+    "note": "The gadget class used by ysoserial; it never loads in normal use."
+  },
+  {
+    "vuln": "CVE-2022-22965",
+    "name": "Spring4Shell",
+    "groupId": "org.springframework",
+    "artifactId": "spring-beans",
+    "classes": ["org/springframework/beans/CachedIntrospectionResults"],
+    "note": "Loaded by any app that uses data binding, so expect REACHABLE; also requires JDK 9+, WAR on Tomcat."
+  }
+]

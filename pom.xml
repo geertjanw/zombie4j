@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.geertjanw</groupId>
+    <artifactId>zombie4j</artifactId>
+    <version>0.1.0</version>
+    <packaging>jar</packaging>
+    <name>Zombie4J</name>
+    <description>Find the zombie code in your JVM, and the CVEs that actually run.</description>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- No dependencies on purpose: an agent should never put a library on your class path. -->
+
+    <build>
+        <finalName>zombie4j</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>zombie4j.cli.Main</mainClass>
+                        </manifest>
+                        <manifestEntries>
+                            <Premain-Class>zombie4j.agent.ZombieAgent</Premain-Class>
+                            <Agent-Class>zombie4j.agent.ZombieAgent</Agent-Class>
+                            <Can-Retransform-Classes>false</Can-Retransform-Classes>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
